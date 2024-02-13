@@ -1,0 +1,65 @@
+:root {
+  --bg: #0a0f1a;
+  --panel: #111a2b;
+  --border: #22304a;
+  --text: #e8eef8;
+  --muted: #8fa1bd;
+  --accent: #4f8cff;
+  --ok: #22c55e;
+  --danger: #ef4444;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(900px 500px at 20% -10%, #16233d, var(--bg) 60%);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+button, input, textarea { font: inherit; color: inherit; }
+button {
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #1a2540, #131c30);
+  border-radius: 8px; padding: 0.45rem 0.8rem; cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.ghost { background: transparent; }
+input, textarea {
+  width: 100%; background: #0d1524; border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.5rem 0.6rem;
+}
+label { display: block; margin: 0.7rem 0; color: var(--muted); font-size: 0.85rem; }
+h1 { margin: 0 0 0.2rem; font-size: clamp(1.2rem, 3vw, 1.7rem); }
+.muted { color: var(--muted); font-size: 0.85rem; }
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.invite { border: 1px solid #33507f; background: #14213a; border-radius: 10px; padding: 0.7rem; margin-top: 0.8rem; }
+
+.gate { max-width: 520px; margin: 10vh auto; padding: 1.5rem; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; }
+.shell { max-width: 1100px; margin: 0 auto; padding: 1.2rem clamp(0.8rem, 3vw, 2rem) 2rem; }
+.topbar { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: flex-start; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+.fingerprint { display: grid; gap: 0.2rem; margin: 0.8rem 0; padding: 0.7rem 0.9rem; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; }
+.fingerprint code { font-size: 0.82rem; letter-spacing: 0.06em; word-break: break-word; }
+.notice { border: 1px solid #33507f; background: #14213a; border-radius: 8px; padding: 0.5rem 0.7rem; margin: 0.6rem 0; font-size: 0.9rem; }
+.error { border: 1px solid rgba(239,68,68,0.5); background: #2a1220; color: #ffd9e2; border-radius: 8px; padding: 0.5rem 0.7rem; margin: 0.6rem 0; font-size: 0.9rem; }
+.chat { display: grid; grid-template-rows: 1fr auto; gap: 0.8rem; margin-top: 0.9rem; min-height: 60vh; }
+.messages { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; overflow-y: auto; max-height: 58vh; display: flex; flex-direction: column; gap: 0.6rem; }
+.bubble { align-self: flex-start; max-width: min(70%, 560px); background: #16213a; border: 1px solid var(--border); border-radius: 12px; padding: 0.55rem 0.75rem; }
+.bubble.own { align-self: flex-end; background: #1c2c52; border-color: #2f4b82; }
+.bubble .sender { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.bubble p { margin: 0.25rem 0 0.15rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble time { font-size: 0.7rem; color: var(--muted); }
+.composer { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 0.7rem; }
+.composer textarea { resize: vertical; }
+.composer-actions { display: flex; justify-content: flex-end; gap: 0.6rem; align-items: center; margin-top: 0.5rem; }
+.file { margin: 0; padding: 0.45rem 0.8rem; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; color: var(--text); font-size: 0.9rem; }
+.call { display: flex; gap: 0.8rem; align-items: center; margin-top: 1rem; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 0.8rem; }
+.call video { width: 240px; max-width: 45vw; border-radius: 10px; background: #000; }
+.pill { border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem 0.6rem; font-size: 0.75rem; text-transform: uppercase; color: var(--ok); }
+
+@media (max-width: 720px) {
+  .bubble { max-width: 88%; }
+  .call { flex-direction: column; align-items: stretch; }
+  .call video { width: 100%; max-width: none; }
+}
